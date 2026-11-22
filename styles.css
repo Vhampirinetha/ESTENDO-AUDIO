@@ -1,13 +1,11 @@
 /* ==========================================================================
-   ATELIERLDIC AUDIO - HOJA DE ESTILOS (styles.css)
-   Paleta: Monocromática en tonos café, marrón cuero y crema con glassmorphism
+   ESTENDO AUDIO - HOJA DE ESTILOS (styles.css)
    ========================================================================== */
-
 /* --------------------------------------------------------------------------
-   1. VARIABLES CSS (PALETA DE COLORES Y TIPOGRAFÍA)
+   VARIABLES CSS (PALETA DE COLORES Y TIPOGRAFÍA)
    -------------------------------------------------------------------------- */
 :root {
-    /* Paleta de tonos cafés requerida */
+    /* Paleta de tonos cafés */
     --color-marron-oscuro: #3B2418; /* Color base oscuro */
     --color-cafe-medio:    #65452F; /* Café para botones y acentos */
     --color-cuero-marron:  #815C40; /* Tono de cuero italiano */
