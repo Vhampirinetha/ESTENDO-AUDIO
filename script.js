@@ -1,12 +1,13 @@
 /**
  * ==========================================================================
- * ATELIERLDIC AUDIO - LÓGICA PRINCIPAL (script.js)
- * JavaScript Vainilla limpio, modular y fácil de explicar.
+ * ESTENDO AUDIO - LÓGICA PRINCIPAL (script.js)
+ * JavaScript Vainilla modular: Catálogo de 20 productos, filtros, buscador,
+ * modal, carrito mejorado, WhatsApp checkout e IntersectionObserver.
  * ==========================================================================
  */
 
 // --------------------------------------------------------------------------
-// 1. BASE DE DATOS LOCAL: LOS 20 AUDÍFONOS (ARRAY DE OBJETOS)
+// 1. BASE DE DATOS LOCAL: LOS 20 AUDÍFONOS (RUTAS CORREGIDAS A imagenes/)
 // --------------------------------------------------------------------------
 const audifonos = [
     {
@@ -15,7 +16,7 @@ const audifonos = [
         marca: "JBL",
         categoria: "In-Ear",
         precio: 1149000,
-        imagen: "images/jbl-tour-pro-2.png",
+        imagen: "imagenes/jbl-tour-pro-2.png",
         descripcionCorta: "Estuche inteligente Smart Case con pantalla táctil integrada de 1.45 pulgadas.",
         descripcionLarga: "Primeros audífonos en incorporar una pantalla táctil en el estuche para controlar música, llamadas y ecualización sin tocar el celular. Ofrecen cancelación de ruido adaptativa y sonido JBL Pro Sound.",
         specs: {
@@ -31,8 +32,8 @@ const audifonos = [
         marca: "Huawei",
         categoria: "In-Ear",
         precio: 1199000,
-        destacado: true, // BUQUE INSIGNIA DESTACADO
-        imagen: "images/huawei-freebuds-pro-5.png",
+        destacado: true,
+        imagen: "imagenes/huawei-freebuds-pro-5.png",
         descripcionCorta: "Buque insignia con doble transductor acústico planar + dinámico de 11mm y ANC 3.0.",
         descripcionLarga: "Audífonos de referencia con sonido de alta resolución Hi-Res. Cuentan con un transductor dinámico de 11mm para bajos profundos y un microdiafragma planar para frecuencias ultra altas de hasta 48 kHz. Cancelación de ruido inteligente ANC 3.0.",
         specs: {
@@ -48,7 +49,7 @@ const audifonos = [
         marca: "Apple",
         categoria: "In-Ear",
         precio: 1399000,
-        imagen: "images/airpods-pro-3.png",
+        imagen: "imagenes/airpods-pro-3.png",
         descripcionCorta: "Audio computacional avanzado con chip H3 y Audio Espacial personalizado.",
         descripcionLarga: "La nueva generación de audífonos de Apple con chip H3. Ofrecen el doble de cancelación de ruido activa, modo ambiente adaptativo de grado clínico y estuche MagSafe USB-C.",
         specs: {
@@ -64,7 +65,7 @@ const audifonos = [
         marca: "Sony",
         categoria: "Over-Ear",
         precio: 1849000,
-        imagen: "images/sony-wh-1000xm5.png",
+        imagen: "imagenes/sony-wh-1000xm5.png",
         descripcionCorta: "Líder mundial en cancelación de ruido con procesador dual V1 + QN1 y 8 micrófonos.",
         descripcionLarga: "El estándar de la industria en cancelación activa de ruido con cúpula de fibra de carbono de 30mm. Su doble procesador elimina ruidos de media y alta frecuencia de forma instantánea. Soporta códec LDAC de alta resolución.",
         specs: {
@@ -80,7 +81,7 @@ const audifonos = [
         marca: "Bose",
         categoria: "Over-Ear",
         precio: 2290000,
-        imagen: "images/bose-quietcomfort-ultra-headphones.png",
+        imagen: "imagenes/bose-quietcomfort-ultra-headphones.png",
         descripcionCorta: "Inmersión acústica tridimensional con Bose Immersive Audio y calibración CustomTune.",
         descripcionLarga: "Ofrecen sonido espacializado que sitúa la música directamente frente a ti. Su tecnología CustomTune analiza la forma única de tus oídos para personalizar el perfil de audio y el nivel de silencio.",
         specs: {
@@ -96,7 +97,7 @@ const audifonos = [
         marca: "Sennheiser",
         categoria: "Over-Ear",
         precio: 1699000,
-        imagen: "images/sennheiser-momentum-4-wireless.png",
+        imagen: "imagenes/sennheiser-momentum-4-wireless.png",
         descripcionCorta: "Firma acústica audiófila alemana con una autonomía colosal de 60 horas continuas.",
         descripcionLarga: "Diseñados para los amantes del sonido de alta fidelidad. Su driver de 42 mm entrega un balance sonoro impecable con agudos aireados y graves controlados. Su batería de 60 horas es líder en el mercado.",
         specs: {
@@ -112,7 +113,7 @@ const audifonos = [
         marca: "Samsung",
         categoria: "In-Ear",
         precio: 999000,
-        imagen: "images/samsung-galaxy-buds3-pro.png",
+        imagen: "imagenes/samsung-galaxy-buds3-pro.png",
         descripcionCorta: "Diseño Blade vanguardista con luces LED interactivas y audio Hi-Fi de 24 bits.",
         descripcionLarga: "Presentan un cuerpo angular con iluminación Blade LED y doble amplificador (woofer + tweeter planar). Incluyen cancelación adaptativa impulsada por Galaxy AI y certificación IP57.",
         specs: {
@@ -128,7 +129,7 @@ const audifonos = [
         marca: "Sony",
         categoria: "In-Ear",
         precio: 1249000,
-        imagen: "images/sony-wf-1000xm5.png",
+        imagen: "imagenes/sony-wf-1000xm5.png",
         descripcionCorta: "Diafragma Dynamic Driver X de 8.4mm y almohadillas de aislamiento de poliuretano.",
         descripcionLarga: "El pináculo del sonido true wireless de Sony. Incorpora el procesador integrado V2 y el chip QN2e, con soporte de códec de alta fidelidad LDAC y almohadillas de espuma viscoelástica.",
         specs: {
@@ -144,7 +145,7 @@ const audifonos = [
         marca: "Beats",
         categoria: "Over-Ear",
         precio: 1499000,
-        imagen: "images/beats-studio-pro.png",
+        imagen: "imagenes/beats-studio-pro.png",
         descripcionCorta: "DAC interno USB-C para audio sin pérdidas Lossless y almohadillas UltraPlush.",
         descripcionLarga: "La entrega más precisa de Beats. Permite reproducir audio sin pérdida vía cable USB-C a 24 bits / 48 kHz. Sus almohadillas de cuero sintético UltraPlush ofrecen comodidad duradera.",
         specs: {
@@ -160,7 +161,7 @@ const audifonos = [
         marca: "Bowers & Wilkins",
         categoria: "Over-Ear",
         precio: 2099000,
-        imagen: "images/bowers-wilkins-px7-s2e.png",
+        imagen: "imagenes/bowers-wilkins-px7-s2e.png",
         descripcionCorta: "DSP de 24 bits afinado con conos de biocelulosa angulados de 40 mm.",
         descripcionLarga: "Inspirados en los legendarios altavoces 800 Diamond de B&W. Cuentan con un motor digital DSP de 24 bits, conos de biocelulosa angulados dentro del auricular y acabados en aluminio y cuero.",
         specs: {
@@ -176,7 +177,7 @@ const audifonos = [
         marca: "Bose",
         categoria: "In-Ear",
         precio: 1450000,
-        imagen: "images/bose-quietcomfort-ultra-earbuds.png",
+        imagen: "imagenes/bose-quietcomfort-ultra-earbuds.png",
         descripcionCorta: "La cancelación activa in-ear más potente del mercado con CustomTune.",
         descripcionLarga: "El silencio más profundo en formato compacto. El sistema CustomTune mide el conducto auditivo con una señal acústica y ajusta la cancelación de ruido al instante para tus oídos.",
         specs: {
@@ -192,7 +193,7 @@ const audifonos = [
         marca: "Nothing",
         categoria: "In-Ear",
         precio: 749000,
-        imagen: "images/nothing-ear.png",
+        imagen: "imagenes/nothing-ear.png",
         descripcionCorta: "Diseño icónico transparente con diafragma de cerámica pura y códec LHDC 5.0.",
         descripcionLarga: "Destacan por su diseño transparente y su transductor de cerámica de 11 mm, que otorga agudos cristalinos y respuesta rápida. Soporta códec de audio en alta resolución LHDC 5.0.",
         specs: {
@@ -208,7 +209,7 @@ const audifonos = [
         marca: "Google",
         categoria: "In-Ear",
         precio: 1090000,
-        imagen: "images/google-pixel-buds-pro-2.png",
+        imagen: "imagenes/google-pixel-buds-pro-2.png",
         descripcionCorta: "Chip acústico Tensor A1 con inteligencia artificial integrada y diseño ultraliviano.",
         descripcionLarga: "Equipados con el primer procesador de audio diseñado por Google: el chip Tensor A1. Cancela el doble de ruido mediante Silent Seal 2.0 en un diseño ultraligero Twist-to-Adjust.",
         specs: {
@@ -224,7 +225,7 @@ const audifonos = [
         marca: "Marshall",
         categoria: "Over-Ear",
         precio: 799000,
-        imagen: "images/marshall-major-v.png",
+        imagen: "imagenes/marshall-major-v.png",
         descripcionCorta: "Estilo retro con cuero texturizado, botón de latón dorado y más de 100 horas de batería.",
         descripcionLarga: "Herencia del rock clásico en tus oídos. Confeccionados con vinilo texturizado tipo cuero, botón multidireccional dorado y una autonomía impresionante de más de 100 horas inalámbricas.",
         specs: {
@@ -240,7 +241,7 @@ const audifonos = [
         marca: "Shure",
         categoria: "Over-Ear",
         precio: 1890000,
-        imagen: "images/shure-aonic-50-gen-2.png",
+        imagen: "imagenes/shure-aonic-50-gen-2.png",
         descripcionCorta: "Monitor de estudio profesional con DAC de 32 bits y drivers de neodimio de 50 mm.",
         descripcionLarga: "Desarrollados por la legendaria casa de micrófonos de estudio Shure. Incorporan un DAC de 32 bits y transductores de 50 mm para revelar los detalles más finos de cualquier grabación.",
         specs: {
@@ -256,7 +257,7 @@ const audifonos = [
         marca: "Technics",
         categoria: "In-Ear",
         precio: 1380000,
-        imagen: "images/technics-eah-az80.png",
+        imagen: "imagenes/technics-eah-az80.png",
         descripcionCorta: "Diafragma de aleación de aluminio de 10 mm y conexión multipunto para 3 dispositivos.",
         descripcionLarga: "La división audiófila japonesa ofrece transductores de aluminio de 10 mm que reproducen medios y agudos naturales. Son pioneros en permitir conexión simultánea con 3 dispositivos Bluetooth.",
         specs: {
@@ -272,7 +273,7 @@ const audifonos = [
         marca: "Jabra",
         categoria: "In-Ear",
         precio: 1299000,
-        imagen: "images/jabra-elite-10-gen-2.png",
+        imagen: "imagenes/jabra-elite-10-gen-2.png",
         descripcionCorta: "Comodidad Jabra ComfortFit semiabierta con Dolby Atmos 3D y estuche transmisor.",
         descripcionLarga: "Diseño ergonómico semiabierto que elimina la presión en el oído. Su estuche inteligente se puede conectar mediante cable a pantallas de aviones para transmitir audio inalámbrico.",
         specs: {
@@ -288,7 +289,7 @@ const audifonos = [
         marca: "Anker Soundcore",
         categoria: "Over-Ear",
         precio: 849000,
-        imagen: "images/anker-soundcore-space-one-pro.png",
+        imagen: "imagenes/anker-soundcore-space-one-pro.png",
         descripcionCorta: "Estructura plegable FlexiCurve ultracompacta con ANC de 4 etapas y audio LDAC.",
         descripcionLarga: "Diseño plegable que reduce su volumen a la mitad para transportarlo fácilmente. Su sistema de 6 micrófonos calibra la cancelación de ruido 3 veces por segundo para bloquear el entorno.",
         specs: {
@@ -304,7 +305,7 @@ const audifonos = [
         marca: "Dyson",
         categoria: "Over-Ear",
         precio: 2490000,
-        imagen: "images/dyson-ontrac.png",
+        imagen: "imagenes/dyson-ontrac.png",
         descripcionCorta: "Rango sonoro ultra ampliado de 6 Hz a 21 kHz con tapas de aluminio personalizables.",
         descripcionLarga: "Ingeniería de vanguardia con un rango de respuesta que abarca sub-bajos de 6 Hz. Sus tapas y almohadillas son modulares e intercambiables en acabados cerámicos y metálicos.",
         specs: {
@@ -320,7 +321,7 @@ const audifonos = [
         marca: "Bang & Olufsen",
         categoria: "In-Ear",
         precio: 2190000,
-        imagen: "images/bang-olufsen-beoplay-ex.png",
+        imagen: "imagenes/bang-olufsen-beoplay-ex.png",
         descripcionCorta: "Lujo escandinavo con cristal de espejo táctil, aluminio anodizado y drivers de 9.2mm.",
         descripcionLarga: "Construidos como una pieza de alta joyería en Dinamarca. Poseen una superficie de cristal templado de espejo táctil, marco de aluminio cepillado y sonido audiófilo con certificación IP57.",
         specs: {
@@ -333,17 +334,28 @@ const audifonos = [
 ];
 
 // --------------------------------------------------------------------------
-// 2. ESTADO DE LA APLICACIÓN (VARIABLES GLOBALES)
+// 2. ESTADO DE LA APLICACIÓN
 // --------------------------------------------------------------------------
 let carrito = [];
 let categoriaActiva = "todos";
+let toastTimeout = null;
 
 // --------------------------------------------------------------------------
-// 3. REFERENCIAS A ELEMENTOS DEL DOM (HTML)
+// 3. REFERENCIAS AL DOM
 // --------------------------------------------------------------------------
+const header = document.getElementById("header");
+const navegacion = document.getElementById("navegacion");
+const btnMenuMovil = document.getElementById("btn-menu-movil");
+const btnTema = document.getElementById("btn-tema");
+
 const grillaProductos = document.getElementById("grilla-productos");
 const buscadorInput = document.getElementById("buscador");
+const btnLimpiarBusqueda = document.getElementById("btn-limpiar-busqueda");
 const botonesFiltro = document.querySelectorAll(".btn-filtro");
+const contadorResultados = document.getElementById("contador-resultados");
+
+const btnDestacadoFicha = document.getElementById("btn-destacado-ficha");
+const btnDestacadoCarrito = document.getElementById("btn-destacado-carrito");
 
 // Modal
 const modal = document.getElementById("modal-producto");
@@ -355,135 +367,233 @@ const carritoFondo = document.getElementById("carrito-fondo");
 const btnAbrirCarrito = document.getElementById("btn-abrir-carrito");
 const btnCerrarCarrito = document.getElementById("btn-cerrar-carrito");
 const listaCarrito = document.getElementById("lista-carrito");
+const subtotalCarrito = document.getElementById("subtotal-carrito");
 const totalCarrito = document.getElementById("total-carrito");
 const conteoCarrito = document.getElementById("conteo-carrito");
+const carritoCantidadPanel = document.getElementById("carrito-cantidad-panel");
 const btnVaciarCarrito = document.getElementById("btn-vaciar-carrito");
 const btnCheckout = document.getElementById("btn-checkout");
+const toastEl = document.getElementById("toast-notificacion");
 
 // --------------------------------------------------------------------------
-// 4. FUNCIONES PRINCIPALES
+// 4. UTILIDADES (PRECIO, RESPALDO DE IMAGEN Y TOAST)
 // --------------------------------------------------------------------------
-
-/**
- * Convierte un número en formato de pesos colombianos (ej: 1199000 -> "$ 1.199.000 COP")
- */
 function formatearPrecio(valor) {
     return "$ " + valor.toLocaleString("es-CO") + " COP";
 }
 
 /**
- * Dibuja las tarjetas de los productos en el catálogo
+ * Si una imagen aún no está en la carpeta imagenes/, muestra un marcador
+ * limpio minimalista en tonos plata/grafito sin enlaces externos.
  */
+function escaparXML(texto) {
+    return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+}
+
+function manejarErrorImagen(img, nombre, categoria = "In-Ear", marca = "ESTENDO AUDIO") {
+    img.onerror = null;
+    const nombreSeguro = escaparXML(nombre.slice(0, 28));
+    const marcaSegura = escaparXML(marca.toUpperCase());
+    const esOverEar = categoria === "Over-Ear";
+    const iconoSVG = esOverEar
+        ? `
+            <g transform="translate(130, 82)" fill="none" stroke="#1d1d1f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 92V68a52 52 0 0 1 104 0v24" stroke="#3a3a3c"/>
+                <path d="M26 86V68a44 44 0 0 1 88 0v18" stroke="#86868b" stroke-width="2"/>
+                <rect x="6" y="84" width="24" height="44" rx="11" fill="#e5e5ea" stroke="#1d1d1f"/>
+                <rect x="110" y="84" width="24" height="44" rx="11" fill="#e5e5ea" stroke="#1d1d1f"/>
+                <circle cx="18" cy="106" r="4" fill="#0071e3" stroke="none"/>
+                <circle cx="122" cy="106" r="4" fill="#0071e3" stroke="none"/>
+            </g>
+        `
+        : `
+            <g transform="translate(120, 86)" fill="none" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="34" y="42" width="92" height="72" rx="26" fill="#ffffff" stroke="#d2d2d7" stroke-width="3"/>
+                <path d="M34 66h92" stroke="#d2d2d7" stroke-width="2.5"/>
+                <circle cx="80" cy="79" r="3.5" fill="#0071e3" stroke="none"/>
+                <ellipse cx="62" cy="40" rx="13" ry="11" fill="#e5e5ea" stroke="#1d1d1f"/>
+                <rect x="57" y="49" width="9" height="24" rx="4.5" fill="#d2d2d7" stroke="#1d1d1f" stroke-width="3"/>
+                <ellipse cx="98" cy="40" rx="13" ry="11" fill="#e5e5ea" stroke="#1d1d1f"/>
+                <rect x="94" y="49" width="9" height="24" rx="4.5" fill="#d2d2d7" stroke="#1d1d1f" stroke-width="3"/>
+            </g>
+        `;
+
+    const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+            <defs>
+                <radialGradient id="bgGrad" cx="50%" cy="42%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#ebebf0"/>
+                </radialGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#bgGrad)"/>
+            ${iconoSVG}
+            <text x="200" y="270" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" letter-spacing="2" fill="#0071e3" text-anchor="middle">${marcaSegura}</text>
+            <text x="200" y="298" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="700" fill="#1d1d1f" text-anchor="middle">${nombreSeguro}</text>
+            <text x="200" y="324" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#6e6e73" text-anchor="middle">ESTENDO AUDIO · STUDIO RENDER</text>
+        </svg>
+    `;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function mostrarToast(mensaje) {
+    if (!toastEl) return;
+    toastEl.textContent = mensaje;
+    toastEl.classList.add("visible");
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toastEl.classList.remove("visible");
+    }, 2600);
+}
+
+// --------------------------------------------------------------------------
+// 5. RENDERIZADO DEL CATÁLOGO Y FILTROS
+// --------------------------------------------------------------------------
 function renderizarCatalogo(lista) {
-    // Si no hay productos que coincidan
+    if (contadorResultados) {
+        const textoModelo = lista.length === 1 ? "modelo" : "modelos";
+        contadorResultados.textContent = `Mostrando ${lista.length} ${textoModelo}`;
+    }
+
     if (lista.length === 0) {
         grillaProductos.innerHTML = `
-            <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
-                <p style="font-size: 1.1rem; color: var(--color-beige);">No se encontraron audífonos con ese criterio.</p>
+            <div class="sin-resultados">
+                <p>No encontramos audífonos que coincidan con tu búsqueda.</p>
+                <button type="button" class="btn btn-primario" id="btn-restablecer">Ver todos los modelos</button>
             </div>
         `;
+        const btnRestablecer = document.getElementById("btn-restablecer");
+        if (btnRestablecer) {
+            btnRestablecer.addEventListener("click", () => {
+                buscadorInput.value = "";
+                btnLimpiarBusqueda.classList.add("oculto");
+                categoriaActiva = "todos";
+                botonesFiltro.forEach(b => {
+                    const esTodos = b.getAttribute("data-categoria") === "todos";
+                    b.classList.toggle("activo", esTodos);
+                    b.setAttribute("aria-selected", esTodos ? "true" : "false");
+                });
+                filtrarCatalogo();
+            });
+        }
         return;
     }
 
-    // Generar el HTML de las tarjetas
-    grillaProductos.innerHTML = lista.map(item => `
-        <article class="tarjeta-producto">
+    grillaProductos.innerHTML = lista.map((item, idx) => `
+        <article class="tarjeta-producto revelar-tarjeta" style="--stagger: ${idx % 8};">
             <div>
-                <span class="tarjeta-categoria">${item.categoria} &bull; ${item.marca}</span>
-                <div class="tarjeta-img" onclick="abrirModal(${item.id})">
-                    <img src="${item.imagen}" alt="${item.nombre}" onerror="this.src='https://placehold.co/400x400/3b2418/e8dcc8?text=${encodeURIComponent(item.nombre)}'">
+                <div class="tarjeta-cabecera">
+                    <span class="tarjeta-marca">${item.marca}</span>
+                    <span class="tarjeta-etiqueta ${item.destacado ? "destacada" : ""}">
+                        ${item.destacado ? "Destacado" : item.categoria}
+                    </span>
                 </div>
-                <h4 class="tarjeta-titulo" onclick="abrirModal(${item.id})">${item.nombre}</h4>
-                <p class="tarjeta-desc">${item.descripcionCorta}</p>
+
+                <div class="tarjeta-img" data-abrir-modal="${item.id}">
+                    <img src="${item.imagen}" alt="${item.nombre}" loading="lazy" onerror="manejarErrorImagen(this, '${item.nombre.replace(/'/g, "")}', '${item.categoria}', '${item.marca.replace(/'/g, "")}')">
+                </div>
+
+                <h3 class="tarjeta-titulo" data-abrir-modal="${item.id}">${item.nombre}</h3>
             </div>
+
             <div class="tarjeta-pie">
                 <span class="tarjeta-precio">${formatearPrecio(item.precio)}</span>
                 <div class="tarjeta-acciones">
-                    <button class="btn-icono" onclick="agregarAlCarrito(${item.id})" title="Agregar al Carrito">🛒</button>
-                    <button class="btn-icono" onclick="abrirModal(${item.id})" title="Ver Detalles">👁️</button>
+                    <button type="button" class="btn-detalles" data-abrir-modal="${item.id}">Detalles</button>
+                    <button type="button" class="btn-agregar-rapido" data-agregar-carrito="${item.id}" title="Agregar ${item.nombre} al carrito" aria-label="Agregar ${item.nombre} al carrito">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </article>
     `).join("");
+
+    observarTarjetas();
 }
 
-/**
- * Filtra los productos según el texto del buscador y la categoría seleccionada
- */
 function filtrarCatalogo() {
     const texto = buscadorInput.value.toLowerCase().trim();
 
     const resultado = audifonos.filter(item => {
-        // Coincidencia con categoría
         const coincideCategoria = (categoriaActiva === "todos") || (item.categoria === categoriaActiva);
-        
-        // Coincidencia con texto (nombre, marca o descripción)
-        const coincideTexto = item.nombre.toLowerCase().includes(texto) ||
-                              item.marca.toLowerCase().includes(texto) ||
-                              item.descripcionCorta.toLowerCase().includes(texto);
+        const coincideTexto =
+            item.nombre.toLowerCase().includes(texto) ||
+            item.marca.toLowerCase().includes(texto) ||
+            item.descripcionCorta.toLowerCase().includes(texto);
 
         return coincideCategoria && coincideTexto;
     });
 
-    renderizarCatalogo(resultado);
+    grillaProductos.classList.add("cambiando");
+    setTimeout(() => {
+        renderizarCatalogo(resultado);
+        grillaProductos.classList.remove("cambiando");
+    }, 120);
 }
 
 // --------------------------------------------------------------------------
-// 5. VENTANA MODAL (DETALLES DEL PRODUCTO)
+// 6. VENTANA MODAL DE DETALLES
 // --------------------------------------------------------------------------
-
-/**
- * Abre el modal con la información detallada del audífono según su ID
- */
 function abrirModal(id) {
     const producto = audifonos.find(item => item.id === id);
     if (!producto) return;
 
     modalCuerpo.innerHTML = `
         <div class="modal-img-col">
-            <img src="${producto.imagen}" alt="${producto.nombre}" onerror="this.src='https://placehold.co/400x400/3b2418/e8dcc8?text=${encodeURIComponent(producto.nombre)}'">
+            <img src="${producto.imagen}" alt="${producto.nombre}" onerror="manejarErrorImagen(this, '${producto.nombre.replace(/'/g, "")}', '${producto.categoria}', '${producto.marca.replace(/'/g, "")}')">
         </div>
         <div class="modal-info-col">
-            <span class="etiqueta">${producto.categoria} / ${producto.marca}</span>
-            <h3>${producto.nombre}</h3>
+            <span class="modal-marca">${producto.marca} &middot; ${producto.categoria}</span>
+            <h3 id="modal-titulo-producto">${producto.nombre}</h3>
             <div class="modal-precio">${formatearPrecio(producto.precio)}</div>
             <p class="modal-descripcion">${producto.descripcionLarga}</p>
-            
+
             <ul class="modal-specs">
-                <li><strong>Driver:</strong> ${producto.specs.driver}</li>
-                <li><strong>Batería:</strong> ${producto.specs.bateria}</li>
-                <li><strong>Cancelación de Ruido:</strong> ${producto.specs.cancelacion}</li>
-                <li><strong>Peso:</strong> ${producto.specs.peso}</li>
+                <li><strong>Driver</strong><span>${producto.specs.driver}</span></li>
+                <li><strong>Batería</strong><span>${producto.specs.bateria}</span></li>
+                <li><strong>Cancelación</strong><span>${producto.specs.cancelacion}</span></li>
+                <li><strong>Peso</strong><span>${producto.specs.peso}</span></li>
             </ul>
 
-            <button class="btn btn-primario" onclick="agregarAlCarrito(${producto.id}); cerrarModal(); abrirCarrito();">
-                🛒 Agregar al Carrito
+            <button type="button" class="btn btn-primario btn-bloque" id="btn-modal-agregar">
+                Agregar al carrito
             </button>
         </div>
     `;
 
+    document.getElementById("btn-modal-agregar").addEventListener("click", () => {
+        agregarAlCarrito(producto.id);
+        cerrarModal();
+        abrirCarrito();
+    });
+
     modal.classList.remove("oculto");
+    document.body.style.overflow = "hidden";
 }
 
-/**
- * Cierra la ventana modal
- */
 function cerrarModal() {
     modal.classList.add("oculto");
+    if (carritoFondo.classList.contains("oculto")) {
+        document.body.style.overflow = "";
+    }
 }
 
 // --------------------------------------------------------------------------
-// 6. CARRITO DE COMPRAS
+// 7. CARRITO DE COMPRAS Y WHATSAPP CHECKOUT
 // --------------------------------------------------------------------------
-
-/**
- * Agrega un audífono al carrito o aumenta su cantidad si ya existe
- */
 function agregarAlCarrito(id) {
     const producto = audifonos.find(item => item.id === id);
     if (!producto) return;
 
-    // Verificar si el producto ya está en el carrito
     const itemExistente = carrito.find(item => item.id === id);
 
     if (itemExistente) {
@@ -493,34 +603,45 @@ function agregarAlCarrito(id) {
             id: producto.id,
             nombre: producto.nombre,
             precio: producto.precio,
+            imagen: producto.imagen,
             cantidad: 1
         });
     }
 
-    renderizarCarrito();
+    renderizarCarrito(true);
+    mostrarToast(`${producto.nombre} agregado a la bolsa`);
 }
 
-/**
- * Quita un producto del carrito
- */
+function cambiarCantidad(id, delta) {
+    const item = carrito.find(entry => entry.id === id);
+    if (!item) return;
+
+    item.cantidad += delta;
+    if (item.cantidad <= 0) {
+        quitarDelCarrito(id);
+        return;
+    }
+
+    renderizarCarrito(true);
+}
+
 function quitarDelCarrito(id) {
-    carrito = carrito.filter(item => item.id !== id);
-    renderizarCarrito();
+    const item = carrito.find(entry => entry.id === id);
+    carrito = carrito.filter(entry => entry.id !== id);
+    renderizarCarrito(true);
+    if (item) {
+        mostrarToast(`${item.nombre} eliminado de la bolsa`);
+    }
 }
 
-/**
- * Vacía todos los productos del carrito
- */
 function vaciarCarrito() {
+    if (carrito.length === 0) return;
     carrito = [];
-    renderizarCarrito();
+    renderizarCarrito(true);
+    mostrarToast("Bolsa vaciada");
 }
 
-/**
- * Actualiza la vista del carrito (conteo, lista y total acumulado)
- */
-function renderizarCarrito() {
-    // 1. Calcular cantidad total y precio total
+function renderizarCarrito(animarContador = false) {
     let totalItems = 0;
     let sumaTotal = 0;
 
@@ -529,46 +650,68 @@ function renderizarCarrito() {
         sumaTotal += item.precio * item.cantidad;
     });
 
-    // 2. Actualizar badge del header y total
     conteoCarrito.textContent = totalItems;
-    totalCarrito.textContent = formatearPrecio(sumaTotal);
+    if (carritoCantidadPanel) carritoCantidadPanel.textContent = totalItems;
+    conteoCarrito.classList.toggle("tiene-items", totalItems > 0);
 
-    // 3. Renderizar items en la lista
+    if (animarContador) {
+        conteoCarrito.classList.remove("animar-badge");
+        void conteoCarrito.offsetWidth;
+        conteoCarrito.classList.add("animar-badge");
+    }
+
+    const totalFormateado = formatearPrecio(sumaTotal);
+    if (subtotalCarrito) subtotalCarrito.textContent = totalFormateado;
+    totalCarrito.textContent = totalFormateado;
+
     if (carrito.length === 0) {
-        listaCarrito.innerHTML = `<p style="text-align: center; color: var(--color-beige); margin-top: 20px;">Tu carrito está vacío.</p>`;
+        listaCarrito.innerHTML = `<p class="carrito-vacio">Tu bolsa está vacía. Explora el catálogo para agregar tus audífonos favoritos.</p>`;
         return;
     }
 
     listaCarrito.innerHTML = carrito.map(item => `
         <div class="carrito-item">
-            <div class="carrito-item-info">
-                <strong>${item.nombre}</strong>
-                <span>${item.cantidad} x ${formatearPrecio(item.precio)}</span>
+            <div class="carrito-item-thumb">
+                <img src="${item.imagen}" alt="${item.nombre}" onerror="manejarErrorImagen(this, '${item.nombre.replace(/'/g, "")}', '${item.categoria || "In-Ear"}', '${item.marca || "ESTENDO"}')">
             </div>
-            <button class="carrito-item-btn-quitar" onclick="quitarDelCarrito(${item.id})">Quitar</button>
+            <div class="carrito-item-cuerpo">
+                <div class="carrito-item-top">
+                    <strong>${item.nombre}</strong>
+                    <button type="button" class="carrito-item-btn-quitar" onclick="quitarDelCarrito(${item.id})">Eliminar</button>
+                </div>
+                <div class="carrito-item-bottom">
+                    <div class="controles-cantidad">
+                        <button type="button" class="btn-cant" onclick="cambiarCantidad(${item.id}, -1)" aria-label="Disminuir cantidad">&minus;</button>
+                        <span>${item.cantidad}</span>
+                        <button type="button" class="btn-cant" onclick="cambiarCantidad(${item.id}, 1)" aria-label="Aumentar cantidad">+</button>
+                    </div>
+                    <span class="carrito-item-subtotal">${formatearPrecio(item.precio * item.cantidad)}</span>
+                </div>
+            </div>
         </div>
     `).join("");
 }
 
 function abrirCarrito() {
     carritoFondo.classList.remove("oculto");
+    document.body.style.overflow = "hidden";
 }
 
 function cerrarCarrito() {
     carritoFondo.classList.add("oculto");
+    if (modal.classList.contains("oculto")) {
+        document.body.style.overflow = "";
+    }
 }
 
-/**
- * Finaliza la compra generando un enlace de WhatsApp con el resumen
- */
 function realizarCheckout() {
     if (carrito.length === 0) {
-        alert("Tu carrito está vacío. Agrega al menos un producto.");
+        mostrarToast("Tu bolsa está vacía. Agrega al menos un producto.");
         return;
     }
 
     let sumaTotal = 0;
-    let mensaje = "Hola ATELIERLDIC AUDIO, deseo realizar el siguiente pedido:\n\n";
+    let mensaje = "Hola ESTENDO AUDIO, deseo realizar el siguiente pedido:\n\n";
 
     carrito.forEach(item => {
         const subtotal = item.precio * item.cantidad;
@@ -578,7 +721,7 @@ function realizarCheckout() {
 
     mensaje += `\nTotal: ${formatearPrecio(sumaTotal)}\nEnvío a Colombia.`;
 
-    const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
+    const url = `https://api.whatsapp.com/send?phone=573505433093&text=${encodeURIComponent(mensaje)}`;
     window.open(url, "_blank");
 
     vaciarCarrito();
@@ -586,32 +729,179 @@ function realizarCheckout() {
 }
 
 // --------------------------------------------------------------------------
-// 7. ESCUCHADORES DE EVENTOS (EVENT LISTENERS)
+// 8. ANIMACIONES CON INTERSECTION OBSERVER Y PARALLAX SUTIL
 // --------------------------------------------------------------------------
+const prefiereMenosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Búsqueda en tiempo real
-buscadorInput.addEventListener("input", filtrarCatalogo);
+function iniciarObservadorSecciones() {
+    const elementos = document.querySelectorAll(".revelar");
+    if (prefiereMenosMovimiento || !("IntersectionObserver" in window)) {
+        elementos.forEach(el => el.classList.add("visible"));
+        return;
+    }
 
-// Botones de filtro de categorías
+    const observer = new IntersectionObserver((entradas, obs) => {
+        entradas.forEach(entrada => {
+            if (entrada.isIntersecting) {
+                entrada.target.classList.add("visible");
+                obs.unobserve(entrada.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    elementos.forEach(el => observer.observe(el));
+}
+
+function observarTarjetas() {
+    const tarjetas = document.querySelectorAll(".revelar-tarjeta");
+    if (prefiereMenosMovimiento || !("IntersectionObserver" in window)) {
+        tarjetas.forEach(t => t.classList.add("visible"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entradas, obs) => {
+        entradas.forEach(entrada => {
+            if (entrada.isIntersecting) {
+                entrada.target.classList.add("visible");
+                obs.unobserve(entrada.target);
+            }
+        });
+    }, { threshold: 0.08 });
+
+    tarjetas.forEach(t => observer.observe(t));
+}
+
+function iniciarScrollEfectos() {
+    let ticking = false;
+    const imagenesParallax = document.querySelectorAll(".parallax-img");
+
+    window.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+
+        window.requestAnimationFrame(() => {
+            const scrollY = window.scrollY;
+            if (header) {
+                header.classList.toggle("con-sombra", scrollY > 12);
+            }
+
+            if (!prefiereMenosMovimiento) {
+                imagenesParallax.forEach(img => {
+                    const rect = img.getBoundingClientRect();
+                    const factor = parseFloat(img.getAttribute("data-parallax")) || 0;
+                    const centro = rect.top + rect.height / 2 - window.innerHeight / 2;
+                    const desplazamiento = Math.max(-24, Math.min(24, centro * factor));
+                    img.style.transform = `translateY(${desplazamiento}px)`;
+                });
+            }
+
+            ticking = false;
+        });
+    }, { passive: true });
+}
+
+// --------------------------------------------------------------------------
+// 9. TEMA DÍA / NOCHE, EVENTOS E INICIALIZACIÓN
+// --------------------------------------------------------------------------
+function aplicarTema(tema) {
+    const esOscuro = tema === "oscuro";
+    document.body.classList.toggle("tema-oscuro", esOscuro);
+    try {
+        localStorage.setItem("estendo_tema", tema);
+    } catch (e) {
+        // Ignorar si localStorage no está disponible
+    }
+}
+
+function iniciarTema() {
+    let temaGuardado = "claro";
+    try {
+        temaGuardado = localStorage.getItem("estendo_tema") || "claro";
+    } catch (e) {
+        temaGuardado = "claro";
+    }
+    aplicarTema(temaGuardado);
+
+    if (btnTema) {
+        btnTema.addEventListener("click", () => {
+            const esOscuroActual = document.body.classList.contains("tema-oscuro");
+            const nuevoTema = esOscuroActual ? "claro" : "oscuro";
+            aplicarTema(nuevoTema);
+            mostrarToast(nuevoTema === "oscuro" ? "Modo noche activado" : "Modo día activado");
+        });
+    }
+}
+
+buscadorInput.addEventListener("input", () => {
+    btnLimpiarBusqueda.classList.toggle("oculto", buscadorInput.value.trim() === "");
+    filtrarCatalogo();
+});
+
+btnLimpiarBusqueda.addEventListener("click", () => {
+    buscadorInput.value = "";
+    btnLimpiarBusqueda.classList.add("oculto");
+    buscadorInput.focus();
+    filtrarCatalogo();
+});
+
 botonesFiltro.forEach(boton => {
     boton.addEventListener("click", () => {
-        // Quitar clase activa de todos los botones y ponérsela al pulsado
-        botonesFiltro.forEach(b => b.classList.remove("activo"));
+        botonesFiltro.forEach(b => {
+            b.classList.remove("activo");
+            b.setAttribute("aria-selected", "false");
+        });
         boton.classList.add("activo");
-
-        // Actualizar categoría activa y filtrar
+        boton.setAttribute("aria-selected", "true");
         categoriaActiva = boton.getAttribute("data-categoria");
         filtrarCatalogo();
     });
 });
 
-// Eventos del modal
+// Delegación de eventos en la grilla de productos
+grillaProductos.addEventListener("click", (e) => {
+    const btnAgregar = e.target.closest("[data-agregar-carrito]");
+    if (btnAgregar) {
+        agregarAlCarrito(Number(btnAgregar.getAttribute("data-agregar-carrito")));
+        return;
+    }
+
+    const triggerModal = e.target.closest("[data-abrir-modal]");
+    if (triggerModal) {
+        abrirModal(Number(triggerModal.getAttribute("data-abrir-modal")));
+    }
+});
+
+// Botones de la sección destacado
+if (btnDestacadoFicha) {
+    btnDestacadoFicha.addEventListener("click", () => abrirModal(2));
+}
+if (btnDestacadoCarrito) {
+    btnDestacadoCarrito.addEventListener("click", () => agregarAlCarrito(2));
+}
+
+// Menú móvil
+if (btnMenuMovil && navegacion) {
+    btnMenuMovil.addEventListener("click", () => {
+        const abierta = navegacion.classList.toggle("abierta");
+        btnMenuMovil.classList.toggle("activo", abierta);
+        btnMenuMovil.setAttribute("aria-expanded", abierta ? "true" : "false");
+    });
+
+    navegacion.querySelectorAll("a").forEach(enlace => {
+        enlace.addEventListener("click", () => {
+            navegacion.classList.remove("abierta");
+            btnMenuMovil.classList.remove("activo");
+            btnMenuMovil.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
+// Modal y Carrito
 btnCerrarModal.addEventListener("click", cerrarModal);
 modal.addEventListener("click", (e) => {
     if (e.target === modal) cerrarModal();
 });
 
-// Eventos del carrito
 btnAbrirCarrito.addEventListener("click", abrirCarrito);
 btnCerrarCarrito.addEventListener("click", cerrarCarrito);
 carritoFondo.addEventListener("click", (e) => {
@@ -620,7 +910,6 @@ carritoFondo.addEventListener("click", (e) => {
 btnVaciarCarrito.addEventListener("click", vaciarCarrito);
 btnCheckout.addEventListener("click", realizarCheckout);
 
-// Cerrar modales con tecla Escape
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
         cerrarModal();
@@ -628,8 +917,9 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-// --------------------------------------------------------------------------
-// 8. INICIALIZACIÓN
-// --------------------------------------------------------------------------
-// Dibuja el catálogo inicial con los 20 audífonos al cargar la página
+// Inicialización al cargar
+iniciarTema();
 renderizarCatalogo(audifonos);
+renderizarCarrito(false);
+iniciarObservadorSecciones();
+iniciarScrollEfectos();
