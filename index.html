@@ -1,113 +1,212 @@
-TE<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ESTENDO AUDIO | Catálogo de Audífonos de Alta Fidelidad</title>
-    
-    <!-- Tipografía Google Fonts -->
+    <title>ESTENDO AUDIO | Audio &amp; Estilo</title>
+    <meta name="description" content="ESTENDO AUDIO - Catálogo minimalista de audífonos de alta fidelidad en Colombia.">
+
+    <!-- Tipografía limpia y moderna estilo Apple (Inter como respaldo de SF Pro) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <!-- Hoja de estilos externa -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- 1. ENCABEZADO Y NAVEGACIÓN -->
-    <header class="header">
+    <!-- 1. ENCABEZADO Y NAVEGACIÓN MINIMALISTA -->
+    <header class="header" id="header">
         <div class="contenedor header-contenido">
-            <div class="logo">
-                <span class="logo-icono">🎧</span>
-                <div>
-                    <h1>ESTENDO</h1>
-                    <span class="logo-subtitulo">AUDIO & ESTILO</span>
-                </div>
-            </div>
+            <a href="#inicio" class="logo" aria-label="ESTENDO AUDIO Inicio">
+                <span class="logo-marca">ESTENDO AUDIO</span>
+                <span class="logo-subtitulo">AUDIO &amp; ESTILO</span>
+            </a>
 
-            <nav class="navegacion">
+            <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
                 <a href="#inicio">Inicio</a>
                 <a href="#destacado">Destacado</a>
                 <a href="#catalogo">Catálogo</a>
                 <a href="#acerca">Acerca de</a>
             </nav>
 
-            <!-- Botón del Carrito en el Header -->
-            <button id="btn-abrir-carrito" class="btn-carrito" aria-label="Abrir carrito de compras">
-                🛒 Carrito (<span id="conteo-carrito">0</span>)
-            </button>
+            <div class="header-acciones">
+                <!-- Botón de Tema Día / Noche -->
+                <button id="btn-tema" class="btn-tema" aria-label="Cambiar entre modo día y noche" title="Cambiar tema">
+                    <svg class="icono-luna" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="icono-sol" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+
+                <!-- Botón del Carrito -->
+                <button id="btn-abrir-carrito" class="btn-carrito" aria-label="Abrir carrito de compras">
+                    <svg class="icono-bolsa" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="btn-carrito-texto">Bolsa</span>
+                    <span id="conteo-carrito" class="carrito-badge">0</span>
+                </button>
+
+                <!-- Botón menú móvil -->
+                <button id="btn-menu-movil" class="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </header>
 
     <main>
-        <!-- 2. SECCIÓN INICIO / HERO -->
+        <!-- 2. PORTADA PRINCIPAL (HERO ESTILO APPLE) -->
         <section id="inicio" class="hero">
-            <div class="contenedor hero-grid">
+            <div class="contenedor hero-contenido">
                 <div class="hero-texto">
-                    <span class="etiqueta">Edición Especial 2026</span>
-                    <h2>El Arte del Buen Sonido, Cada persona y su estilo.</h2>
-                    <p>
-                        Explora nuestra colección de 20 audífonos de referencia mundial ( próximamente más modelos ).
-                        Diseñados para audiófilos y amantes del sonido puro, con precios para Colombia en pesos (COP).
+                    <span class="etiqueta-hero anim-entrada" style="--delay: 0.05s;">Edición Especial 2026</span>
+                    <h1 class="hero-titulo anim-entrada" style="--delay: 0.15s;">
+                        Sonido de precisión.<br>
+                        <span class="texto-suave">Cada persona y su estilo.</span>
+                    </h1>
+                    <p class="hero-descripcion anim-entrada" style="--delay: 0.25s;">
+                        Explora nuestra colección de 20 audífonos de referencia mundial (próximamente más modelos).
+                        Ingeniería acústica pura con precios de referencia para Colombia en pesos (COP).
                     </p>
-                    <div class="hero-botones">
-                        <a href="#catalogo" class="btn btn-primario">Ver Catálogo Completo</a>
-                        <a href="#destacado" class="btn btn-secundario">Conocer el Destacado</a>
+                    <div class="hero-botones anim-entrada" style="--delay: 0.35s;">
+                        <a href="#catalogo" class="btn btn-primario">Explorar catálogo</a>
+                        <a href="#destacado" class="btn btn-enlace-icono">
+                            Conocer el destacado
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </a>
                     </div>
                 </div>
-                <div class="hero-imagen">
-                    <img src="images/huawei-freebuds-pro-5.png" alt="Huawei FreeBuds Pro 5" onerror="this.src='https://placehold.co/500x500/3b2418/e8dcc8?text=Huawei+FreeBuds+Pro+5'">
+
+                <div class="hero-visual anim-entrada-imagen" style="--delay: 0.25s;">
+                    <div class="hero-halo" aria-hidden="true"></div>
+                    <img
+                        src="imagenes/huawei-freebuds-pro-5.png"
+                        alt="Huawei FreeBuds Pro 5 - Protagonista ESTENDO AUDIO"
+                        class="hero-img parallax-img"
+                        data-parallax="0.08"
+                        onerror="manejarErrorImagen(this, 'Huawei FreeBuds Pro 5')"
+                    >
+                    <div class="hero-caption">
+                        <span>Protagonista</span>
+                        <strong>Huawei FreeBuds Pro 5</strong>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. SECCIÓN DESTACADO (HUAWEI FREEBUDS PRO 5) -->
+        <!-- 3. SECCIÓN PRODUCTO DESTACADO (FONDO NEGRO PROFUNDO) -->
         <section id="destacado" class="seccion-destacado">
             <div class="contenedor">
-                <div class="tarjeta-destacado">
-                    <div class="destacado-imagen">
-                        <img src="images/huawei-freebuds-pro-5.png" alt="Huawei FreeBuds Pro 5" onerror="this.src='https://placehold.co/450x450/3b2418/e8dcc8?text=Huawei+FreeBuds+Pro+5'">
+                <div class="destacado-grid revelar">
+                    <div class="destacado-imagen-wrap">
+                        <div class="destacado-luz" aria-hidden="true"></div>
+                        <img
+                            src="imagenes/huawei-freebuds-pro-5.png"
+                            alt="Huawei FreeBuds Pro 5"
+                            class="destacado-img parallax-img"
+                            data-parallax="-0.05"
+                            onerror="manejarErrorImagen(this, 'Huawei FreeBuds Pro 5')"
+                        >
                     </div>
+
                     <div class="destacado-info">
-                        <span class="etiqueta">BUQUE INSIGNIA RECOMENDADO</span>
-                        <h3>Huawei FreeBuds Pro 5</h3>
-                        <p>
-                            Audífonos estrella con arquitectura acústica de doble transductor (diafragma planar para agudos y dinámico de 11mm para graves profundos). Cuentan con cancelación activa inteligente ANC 3.0.
+                        <span class="etiqueta-oscura">Producto Destacado</span>
+                        <h2 class="destacado-titulo">Huawei FreeBuds Pro 5</h2>
+                        <p class="destacado-descripcion">
+                            Arquitectura acústica de doble transductor: diafragma planar para agudos cristalinos y motor dinámico de 11 mm para graves profundos, con cancelación activa inteligente ANC 3.0.
                         </p>
-                        <div class="destacado-precio-fila">
-                            <span class="precio">$ 1.199.000 COP</span>
-                            <button class="btn btn-primario" onclick="abrirModal(2)">Ver Ficha Técnica</button>
-                            <button class="btn btn-secundario" onclick="agregarAlCarrito(2)">+ Agregar al Carrito</button>
+
+                        <div class="destacado-specs-grid">
+                            <div class="spec-mini">
+                                <span class="spec-mini-titulo">Doble motor</span>
+                                <span class="spec-mini-dato">Dinámico 11 mm + Planar</span>
+                            </div>
+                            <div class="spec-mini">
+                                <span class="spec-mini-titulo">Silencio activo</span>
+                                <span class="spec-mini-dato">ANC 3.0 hasta 50 dB</span>
+                            </div>
+                            <div class="spec-mini">
+                                <span class="spec-mini-titulo">Autonomía</span>
+                                <span class="spec-mini-dato">Hasta 33 h con estuche</span>
+                            </div>
+                            <div class="spec-mini">
+                                <span class="spec-mini-titulo">Peso</span>
+                                <span class="spec-mini-dato">5.8 g por auricular</span>
+                            </div>
+                        </div>
+
+                        <div class="destacado-acciones">
+                            <div class="destacado-precio-bloque">
+                                <span class="precio-etiqueta">Precio Colombia</span>
+                                <span class="destacado-precio">$ 1.199.000 COP</span>
+                            </div>
+                            <div class="destacado-botones">
+                                <button type="button" class="btn btn-primario" id="btn-destacado-ficha">Consultar ficha</button>
+                                <button type="button" class="btn btn-claro-outline" id="btn-destacado-carrito">Agregar al carrito</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. SECCIÓN CATÁLOGO (BÚSQUEDA, FILTROS Y GRILLA DE 20 PRODUCTOS) -->
+        <!-- 4. SECCIÓN CATÁLOGO (20 PRODUCTOS, FILTROS Y BUSCADOR) -->
         <section id="catalogo" class="seccion-catalogo">
             <div class="contenedor">
-                <div class="encabezado-seccion">
-                    <span class="etiqueta">Catálogo Completo</span>
-                    <h2>Nuestra Colección de Audífonos</h2>
-                    <p>Filtra por tipo de audífono o escribe en el buscador para encontrar tu modelo ideal.</p>
+                <div class="encabezado-seccion revelar">
+                    <span class="etiqueta-seccion">Catálogo completo</span>
+                    <h2>Elige tu próxima experiencia sonora.</h2>
+                    <p>20 modelos seleccionados de las casas de audio más prestigiosas del mundo.</p>
                 </div>
 
-                <!-- Barra de búsqueda y categorías -->
-                <div class="panel-filtros">
-                    <input type="text" id="buscador" placeholder="Buscar por marca o modelo (ej. Sony, Bose, JBL, Marshall)...">
-                    
-                    <div class="botones-filtro">
-                        <button class="btn-filtro activo" data-categoria="todos">Todos (20)</button>
-                        <button class="btn-filtro" data-categoria="Over-Ear">Diadema (Over-Ear)</button>
-                        <button class="btn-filtro" data-categoria="In-Ear">True Wireless (In-Ear)</button>
+                <!-- Barra de búsqueda y filtros -->
+                <div class="barra-controles revelar">
+                    <div class="buscador-wrap">
+                        <svg class="buscador-icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input
+                            type="text"
+                            id="buscador"
+                            placeholder="Buscar por marca o modelo (ej. Sony, Bose, JBL, Marshall)..."
+                            aria-label="Buscar audífonos"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="btn-limpiar-busqueda" class="btn-limpiar oculto" aria-label="Limpiar búsqueda">&times;</button>
+                    </div>
+
+                    <div class="filtros-fila">
+                        <div class="botones-filtro" role="tablist" aria-label="Filtrar por categoría">
+                            <button type="button" class="btn-filtro activo" data-categoria="todos" role="tab" aria-selected="true">Todos (20)</button>
+                            <button type="button" class="btn-filtro" data-categoria="Over-Ear" role="tab" aria-selected="false">Diadema (Over-Ear)</button>
+                            <button type="button" class="btn-filtro" data-categoria="In-Ear" role="tab" aria-selected="false">True Wireless (In-Ear)</button>
+                        </div>
+                        <span id="contador-resultados" class="contador-resultados">Mostrando 20 modelos</span>
                     </div>
                 </div>
 
-                <!-- Grilla dinámica con los 20 productos -->
-                <div id="grilla-productos" class="grilla-productos">
-                    <!-- Los productos se cargan desde script.js -->
+                <!-- Grilla dinámica de los 20 productos -->
+                <div id="grilla-productos" class="grilla-productos" aria-live="polite">
+                    <!-- Se renderiza desde script.js -->
                 </div>
             </div>
         </section>
@@ -115,34 +214,56 @@ TE<!DOCTYPE html>
         <!-- 5. SECCIÓN ACERCA DE -->
         <section id="acerca" class="seccion-acerca">
             <div class="contenedor">
-                <div class="tarjeta-acerca">
-                    <h3>Sobre ESTENDO AUDIO</h3>
-                    <p>
+                <div class="acerca-contenedor revelar">
+                    <span class="etiqueta-seccion">Acerca de</span>
+                    <h2>Sobre ESTENDO AUDIO</h2>
+                    <p class="acerca-texto">
                         Somos un catálogo web dedicado a la curaduría acústica de audífonos de gama alta.
-                        Combinamos una estética visual inspirada en el cuero italiano y los tonos café,
-                        con información clara, especificaciones reales y precios de referencia en pesos colombianos (COP).
+                        Combinamos una estética minimalista, precisa y tecnológica con información clara,
+                        especificaciones reales y precios de referencia en pesos colombianos (COP).
                     </p>
+
+                    <div class="acerca-pilares">
+                        <div class="pilar">
+                            <span class="pilar-numero">20</span>
+                            <span class="pilar-titulo">Modelos Curados</span>
+                            <p>Desde monitores de estudio hasta auriculares inalámbricos insignia.</p>
+                        </div>
+                        <div class="pilar">
+                            <span class="pilar-numero">Hi-Res</span>
+                            <span class="pilar-titulo">Ingeniería Acústica</span>
+                            <p>Transductores planares, biocelulosa, neodimio y cancelación adaptativa.</p>
+                        </div>
+                        <div class="pilar">
+                            <span class="pilar-numero">COP</span>
+                            <span class="pilar-titulo">Transparencia Local</span>
+                            <p>Precios de referencia en pesos colombianos y pedido directo por WhatsApp.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- 6. VENTANA MODAL (DETALLES COMPLETOS DEL PRODUCTO) -->
-    <div id="modal-producto" class="modal-fondo oculto">
+    <!-- 6. VENTANA MODAL DE FICHA DE PRODUCTO -->
+    <div id="modal-producto" class="modal-fondo oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-producto">
         <div class="modal-contenido">
-            <button id="btn-cerrar-modal" class="btn-cerrar">&times;</button>
+            <button type="button" id="btn-cerrar-modal" class="btn-cerrar" aria-label="Cerrar ficha técnica">&times;</button>
             <div id="modal-cuerpo" class="modal-grid">
                 <!-- Se inyecta con JavaScript -->
             </div>
         </div>
     </div>
 
-    <!-- 7. GAVETA LATERAL DEL CARRITO DE COMPRAS -->
-    <div id="carrito-fondo" class="carrito-fondo oculto">
+    <!-- 7. PANEL LATERAL DEL CARRITO DE COMPRAS -->
+    <div id="carrito-fondo" class="carrito-fondo oculto" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo">
         <aside class="carrito-panel">
             <div class="carrito-cabecera">
-                <h3>Tu Carrito</h3>
-                <button id="btn-cerrar-carrito" class="btn-cerrar">&times;</button>
+                <div>
+                    <span class="carrito-subtitulo">Tu selección</span>
+                    <h3 id="carrito-titulo">Bolsa de compra (<span id="carrito-cantidad-panel">0</span>)</h3>
+                </div>
+                <button type="button" id="btn-cerrar-carrito" class="btn-cerrar" aria-label="Cerrar bolsa">&times;</button>
             </div>
 
             <!-- Lista de productos en el carrito -->
@@ -150,26 +271,42 @@ TE<!DOCTYPE html>
                 <!-- Se inyecta con JavaScript -->
             </div>
 
-            <!-- Total y Botón de Checkout -->
+            <!-- Resumen y Checkout -->
             <div class="carrito-pie">
+                <div class="carrito-resumen-linea">
+                    <span>Subtotal</span>
+                    <span id="subtotal-carrito">$ 0 COP</span>
+                </div>
+                <div class="carrito-resumen-linea">
+                    <span>Envío</span>
+                    <span class="texto-envio">Sin costo en Colombia</span>
+                </div>
+                <div class="carrito-divisor"></div>
                 <div class="fila-total">
-                    <span>Total Estimado:</span>
+                    <span>Total estimado</span>
                     <strong id="total-carrito">$ 0 COP</strong>
                 </div>
-                <button id="btn-checkout" class="btn btn-primario btn-bloque">Finalizar Pedido por WhatsApp</button>
-                <button id="btn-vaciar-carrito" class="btn-enlace">Vaciar Carrito</button>
+                <button type="button" id="btn-checkout" class="btn btn-primario btn-bloque">Finalizar pedido por WhatsApp</button>
+                <button type="button" id="btn-vaciar-carrito" class="btn-enlace">Vaciar bolsa</button>
             </div>
         </aside>
     </div>
 
+    <!-- Notificación Toast minimalista -->
+    <div id="toast-notificacion" class="toast-notificacion" role="status" aria-live="polite"></div>
+
     <!-- 8. PIE DE PÁGINA -->
     <footer class="footer">
-        <div class="contenedor">
-            <p>&copy; lo más importante siempre será que el audio le guste a USTED.</p>
+        <div class="contenedor footer-contenido">
+            <div class="footer-marca">
+                <strong>ESTENDO AUDIO</strong>
+                <span>AUDIO &amp; ESTILO</span>
+            </div>
+            <p class="footer-frase">&copy; lo más importante siempre será que el audio le guste a USTED.</p>
         </div>
     </footer>
 
-    <!-- Script de lógica en JavaScript -->
+    <!-- Lógica en JavaScript -->
     <script src="script.js"></script>
 </body>
 </html>
